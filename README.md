@@ -4,9 +4,10 @@
 ---
 
 ### 👨‍💻 À propos de moi
-- 🛠️ **Spécialité :** Développement Java haute performance & plugins Minecraft.
-- ☁️ **Infrastructure :** Administration Linux, conteneurisation Docker & maintenance serveur.
-- 🎮 **Projets :** Co-gestionnaire & Lead Dev sur [SerenityCraft](https://serenity-craft.fr).
+- 👑 **Projet principal :** Co-Fondateur, Lead Dev & Game Designer sur [SerenityCraft](https://serenity-craft.fr)
+  - 🛠️ **Développement & Infrastructure :** Conception intégrale du serveur de 0, architecture Java (plugins), gestion du site web et administration Linux/Docker.
+  - 🎯 **Direction Opérationnelle :** Game design, recrutement, management de l'équipe (staff) et gestion globale de la communauté.
+- ⚡ **Spécialités :** Développement Java haute performance, systèmes distribués, bases de données SQL & infrastructure serveur.
 
 ---
 
@@ -20,5 +21,5 @@
 ---
 
 ### 📬 Me contacter
-[![Discord](https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/GR75fRxUMT)
+[![Discord](https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/users/844249628241297490)
 [![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/kenan.gur57/)

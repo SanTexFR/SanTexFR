@@ -1,10 +1,10 @@
 # 👑 Kenan GUR (SanTexFR)
-### Co-Founder & Lead Dev @SerenityCraft | SysAdmin & Ops
+### Founder & Lead Dev @SerenityCraft | SysAdmin & Ops
 
 ---
 
 ### 👨‍💻 À propos de moi
-- 👑 **Projet principal :** Co-Fondateur, Lead Dev & Game Designer sur [SerenityCraft](https://serenity-craft.fr)
+- 👑 **Projet principal :** Fondateur, Lead Dev & Game Designer sur [SerenityCraft](https://serenity-craft.fr)
   - 🛠️ **Développement & Infrastructure :** Conception intégrale du serveur de 0, architecture Java (plugins), gestion du site web et administration Linux/Docker.
   - 🎯 **Direction Opérationnelle :** Game design, recrutement, management de l'équipe (staff) et gestion globale de la communauté.
 - ⚡ **Spécialités :** Développement Java haute performance, systèmes distribués, bases de données SQL & infrastructure serveur.

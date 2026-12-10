@@ -20,6 +20,11 @@
 
 ---
 
+### 📊 Langages les plus utilisés
+![Langages les plus utilisés](https://raw.githubusercontent.com/SanTexFR/SanTexFR/main/metrics.languages.svg)
+
+---
+
 ### 📬 Me contacter
 [![Discord](https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/users/844249628241297490)
 [![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/kenan.gur57/)

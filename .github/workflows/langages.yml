@@ -1,0 +1,20 @@
+name: Langages
+on:
+  schedule:
+    - cron: "0 4 * * *"   # chaque nuit à 4 h (UTC)
+  workflow_dispatch:      # bouton « Run workflow » pour le lancer tout de suite
+jobs:
+  langages:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write     # pour enregistrer l'image dans le dépôt
+    steps:
+      - uses: lowlighter/metrics@v3.34
+        with:
+          filename: metrics.languages.svg
+          token: ${{ secrets.METRICS_TOKEN }}
+          base: ""
+          plugin_languages: yes
+          plugin_languages_details: percentage
+          plugin_languages_limit: 8
+          config_timezone: Europe/Paris

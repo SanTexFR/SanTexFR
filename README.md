@@ -1,7 +1,7 @@
 # 👑 Kenan GUR (SanTexFR)
 **Développeur Java · Infrastructure de jeu & outils web · Freelance, 100 % à distance**
 
-Je conçois, développe et exploite des plateformes de jeu en ligne : plugins Java haute performance, sites et panels d'administration, paiements, monitoring et infra Linux/Docker. Je travaille avec l'IA pour livrer vite, en relisant et en validant tout ce que je mets en production.
+Je conçois, développe et exploite des plateformes de jeu en ligne : plugins Java haute performance, sites et panels d'administration, paiements, monitoring et infra Linux/Docker.
 
 📧 contact.kenan.gur@gmail.com · [Discord](https://discord.com/users/844249628241297490)
 

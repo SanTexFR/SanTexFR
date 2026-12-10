@@ -9,12 +9,77 @@ jobs:
     permissions:
       contents: write     # pour enregistrer l'image dans le dépôt
     steps:
-      - uses: lowlighter/metrics@v3.34
+      - uses: actions/checkout@v7
+      - id: carte
+        uses: actions/github-script@v9
         with:
-          filename: metrics.languages.svg
-          token: ${{ secrets.METRICS_TOKEN }}
-          base: ""
-          plugin_languages: yes
-          plugin_languages_details: percentage
-          plugin_languages_limit: 8
-          config_timezone: Europe/Paris
+          github-token: ${{ secrets.METRICS_TOKEN }}
+          result-encoding: string
+          script: |
+            // Additionne les langages de tous les dépôts du compte (publics et privés), sans les forks.
+            const depots = await github.paginate('GET /user/repos', { affiliation: 'owner', per_page: 100 });
+            const total = {};
+            for (const d of depots) {
+              if (d.fork || d.archived) continue;
+              const { data } = await github.request('GET /repos/{owner}/{repo}/languages', { owner: d.owner.login, repo: d.name });
+              for (const [langage, octets] of Object.entries(data)) total[langage] = (total[langage] || 0) + octets;
+            }
+            const somme = Object.values(total).reduce((a, b) => a + b, 0);
+            if (!somme) throw new Error('Aucun langage trouvé : vérifie le jeton METRICS_TOKEN.');
+
+            // Les 8 premiers ; au-delà, le reste est regroupé dans « Autres ».
+            let liste = Object.entries(total).sort((a, b) => b[1] - a[1]);
+            if (liste.length > 8) liste = [...liste.slice(0, 7), ['Autres', liste.slice(7).reduce((a, [, n]) => a + n, 0)]];
+
+            const couleurs = {
+              Java: '#b07219', TypeScript: '#3178c6', JavaScript: '#f1e05a', PHP: '#4F5D95', Svelte: '#ff3e00',
+              HTML: '#e34c26', CSS: '#663399', SCSS: '#c6538c', Shell: '#89e051', Python: '#3572A5', Kotlin: '#A97BFF',
+              Vue: '#41b883', Blade: '#f7523f', Dockerfile: '#384d54', Batchfile: '#C1F12E', PowerShell: '#012456',
+              Lua: '#000080', Go: '#00ADD8', Rust: '#dea584', 'C#': '#178600', 'C++': '#f34b7d', C: '#555555',
+              PLpgSQL: '#336790', TSQL: '#e38c00', Groovy: '#4298b8', Makefile: '#427819', Astro: '#ff5a03', Hack: '#878787',
+            };
+            const couleur = (nom) => couleurs[nom] || '#8b949e';
+            const echapper = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const pourcent = (n) => (n / somme * 100).toFixed(1).replace('.', ',') + ' %';
+
+            // Dessin : titre, barre empilée, légende sur deux colonnes, date.
+            const L = 480, marge = 24, largeurBarre = L - 2 * marge;
+            let x = marge;
+            const segments = liste.map(([nom, n]) => {
+              const w = n / somme * largeurBarre;
+              const s = `<rect x="${x.toFixed(2)}" y="58" width="${w.toFixed(2)}" height="10" fill="${couleur(nom)}"/>`;
+              x += w;
+              return s;
+            }).join('');
+            const legende = liste.map(([nom, n], i) => {
+              const lx = marge + (i % 2) * (largeurBarre / 2), ly = 98 + Math.floor(i / 2) * 26;
+              return `<circle cx="${lx + 5}" cy="${ly - 4}" r="5" fill="${couleur(nom)}"/>`
+                + `<text x="${lx + 16}" y="${ly}" class="nom">${echapper(nom)}</text>`
+                + `<text x="${lx + largeurBarre / 2 - 16}" y="${ly}" class="pct" text-anchor="end">${pourcent(n)}</text>`;
+            }).join('');
+            const H = 98 + Math.ceil(liste.length / 2) * 26 + 16;
+            const date = new Date().toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris' });
+
+            return `<svg xmlns="http://www.w3.org/2000/svg" width="${L}" height="${H}" viewBox="0 0 ${L} ${H}" role="img" aria-label="Langages les plus utilisés">
+            <style>
+            .fond{fill:#ffffff;stroke:#d0d7de}.titre{fill:#1f2328;font:600 16px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+            .nom{fill:#1f2328;font:400 13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+            .pct,.note{fill:#59636e;font:400 13px -apple-system,'Segoe UI',Helvetica,Arial,sans-serif}.note{font-size:11px}
+            @media (prefers-color-scheme:dark){.fond{fill:#0d1117;stroke:#30363d}.titre,.nom{fill:#e6edf3}.pct,.note{fill:#9198a1}}
+            </style>
+            <rect class="fond" x="0.5" y="0.5" width="${L - 1}" height="${H - 1}" rx="10"/>
+            <text x="${marge}" y="38" class="titre">Langages les plus utilisés</text>
+            <clipPath id="barre"><rect x="${marge}" y="58" width="${largeurBarre}" height="10" rx="5"/></clipPath>
+            <g clip-path="url(#barre)">${segments}</g>
+            ${legende}
+            <text x="${L - marge}" y="${H - 12}" class="note" text-anchor="end">Tous mes dépôts, publics et privés · ${date}</text>
+            </svg>`;
+      - name: Enregistrer l'image
+        env:
+          SVG: ${{ steps.carte.outputs.result }}
+        run: |
+          printf '%s\n' "$SVG" > metrics.languages.svg
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add metrics.languages.svg
+          git diff --cached --quiet || { git commit -m 'Langages mis à jour' && git push; }
